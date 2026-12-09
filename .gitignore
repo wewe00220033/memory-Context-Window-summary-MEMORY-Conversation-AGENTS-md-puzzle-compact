@@ -1,0 +1,28 @@
+# Local/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets and local env files must never enter the public memory repo
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+
+# Generated/local cache
+.useai/
+*.log
+*.tmp
+*.bak
+
+# Keep raw transcripts and analysis folders out if copied here by mistake
+1.txt
+organized_memory_blueprint/
