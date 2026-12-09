@@ -15,7 +15,7 @@
 
 - slug: `gemini-voice-transcriber`
 - الهدف: تفريغ خام + نسخة منظمة + رد شخصي يقرأ الذاكرة.
-- الحالة: `proposed` — تحديد SSOT ودمج الفروق سؤال مفتوح.
+- الحالة: قائم — المصدر الخام معتمد داخل الحزمة في `sources/raw-transcript-2026-12-09.md`.
 - ملف الذاكرة: `projects/gemini-voice-transcriber.md`
 - آخر تحديث: 2026-12-09
 

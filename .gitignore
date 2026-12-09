@@ -23,6 +23,9 @@ id_ed25519*
 *.tmp
 *.bak
 
-# Keep raw transcripts and analysis folders out if copied here by mistake
-1.txt
+# External analysis folders stay local; the approved public raw transcript lives in sources/
 organized_memory_blueprint/
+
+# Python cache
+__pycache__/
+*.pyc

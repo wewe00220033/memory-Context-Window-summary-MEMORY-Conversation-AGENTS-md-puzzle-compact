@@ -1,0 +1,127 @@
+import argparse
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+import memory_cli
+
+
+class MemoryCliTests(unittest.TestCase):
+    def test_normal_human_conversation_is_allowed(self):
+        self.assertEqual(memory_cli.scan_text("أنا شغال في مشروع ودي تفاصيل الحوار العادي"), [])
+
+    def test_email_is_rejected(self):
+        self.assertEqual(memory_cli.scan_text("mail me at user@example.com")[0][1], "EMAIL")
+
+    def test_egyptian_mobile_is_rejected(self):
+        self.assertEqual(memory_cli.scan_text("اتصل على 01012345678")[0][1], "EG_PHONE")
+
+    def test_api_key_assignment_is_rejected(self):
+        self.assertEqual(memory_cli.scan_text("api_key=abcdefgh12345678")[0][1], "COMMON_SECRET_ASSIGNMENT")
+
+    def test_openai_style_key_is_rejected(self):
+        value = "sk-" + "a" * 20
+        self.assertEqual(memory_cli.scan_text(value)[0][1], "OPENAI_STYLE_KEY")
+
+    def test_github_token_is_rejected(self):
+        value = "ghp_" + "a" * 20
+        self.assertEqual(memory_cli.scan_text(value)[0][1], "GITHUB_TOKEN")
+
+    def test_jwt_is_rejected(self):
+        value = ".".join(("eyJ" + "a" * 10, "b" * 10, "c" * 10))
+        self.assertEqual(memory_cli.scan_text(value)[0][1], "JWT")
+
+    def test_build_is_deterministic_and_excludes_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "projects").mkdir()
+            (root / "sources").mkdir()
+            (root / "GLOSSARY.md").write_text("# Glossary\n", encoding="utf-8")
+            (root / "PROFILE.md").write_text("# Profile\n", encoding="utf-8")
+            (root / "PROJECTS.md").write_text("# Projects\n", encoding="utf-8")
+            (root / "projects" / "one.md").write_text("# One\n", encoding="utf-8")
+            (root / "sources" / "raw.md").write_text("MUST NOT APPEAR", encoding="utf-8")
+            first = memory_cli.render_memory(root)
+            second = memory_cli.render_memory(root)
+            self.assertEqual(first, second)
+            self.assertIn("# One", first)
+            self.assertNotIn("MUST NOT APPEAR", first)
+
+    def test_validate_ignores_python_rule_definitions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "memory_cli.py").write_text("user@example.com", encoding="utf-8")
+            (root / "README.md").write_text("محتوى عادي", encoding="utf-8")
+            self.assertEqual(memory_cli.validate(root), [])
+
+    def test_validate_reports_public_markdown(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("user@example.com", encoding="utf-8")
+            self.assertEqual(memory_cli.validate(root), [("README.md", 1, "EMAIL")])
+
+    def test_add_delta_is_append_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = argparse.Namespace(
+                agent="test-agent",
+                area="preference",
+                operation="add",
+                status="confirmed",
+                sensitivity="public",
+                source="owner",
+                supersedes=None,
+                content="معلومة عادية",
+                evidence="قرار المالك",
+            )
+            target = memory_cli.add_delta(args, root)
+            self.assertTrue(target.is_file())
+            self.assertIn("معلومة عادية", target.read_text(encoding="utf-8"))
+
+    def test_add_delta_resolves_same_second_filename_collision(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = argparse.Namespace(
+                agent="test-agent",
+                area="preference",
+                operation="add",
+                status="confirmed",
+                sensitivity="public",
+                source="owner",
+                supersedes=None,
+                content="معلومة عادية",
+                evidence="قرار المالك",
+            )
+            fixed_time = datetime(2026, 12, 9, 18, 0, 0, tzinfo=timezone.utc)
+            fake_datetime = mock.Mock()
+            fake_datetime.now.return_value = fixed_time
+            with mock.patch.object(memory_cli, "datetime", fake_datetime):
+                first = memory_cli.add_delta(args, root)
+                second = memory_cli.add_delta(args, root)
+
+            self.assertNotEqual(first, second)
+            self.assertEqual(second.stem, f"{first.stem}-2")
+            self.assertTrue(first.is_file())
+            self.assertTrue(second.is_file())
+
+    def test_add_delta_rejects_prohibited_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(
+                agent="test",
+                area="preference",
+                operation="add",
+                status="confirmed",
+                sensitivity="public",
+                source="owner",
+                supersedes=None,
+                content="token=abcdefgh12345678",
+                evidence="owner",
+            )
+            with self.assertRaises(ValueError):
+                memory_cli.add_delta(args, Path(directory))
+
+
+if __name__ == "__main__":
+    unittest.main()
