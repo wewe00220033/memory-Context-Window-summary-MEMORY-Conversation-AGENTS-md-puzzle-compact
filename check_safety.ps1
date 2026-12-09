@@ -16,7 +16,7 @@ $files = Get-ChildItem -LiteralPath $root -Recurse -Force -File |
   Where-Object {
     $_.FullName -notmatch "\\\.git\\" -and
     $_.Name -notin @("check_safety.ps1") -and
-    $_.Extension -in @(".md", ".txt", ".json", ".yml", ".yaml")
+    ($_.Extension -in @(".md", ".txt", ".json", ".yml", ".yaml") -or [string]::IsNullOrEmpty($_.Extension))
   }
 
 $hits = @()
