@@ -30,9 +30,11 @@ RULES = {
 
 OWNER_CONTRACT = """## عقد المالك الملزم
 
-- المستودع عام (`Public`) بقرار نهائي من المالك.
-- الفلترة الآلية ترفض فقط الأسرار التقنية وما يشبهها: مفاتيح الأسرار، مفاتيح API، التوكنات، الإيميلات، وأرقام الموبايلات.
+- المستودع عام (`Public`) بقرار نهائي من المالك، ولا توجد طبقة تشغيل خاصة أو مخفية.
+- الفلترة الآلية ترفض فقط الأسرار التقنية وما يشبهها: مفاتيح الأسرار، مفاتيح API، التوكنات، الإيميلات، أرقام الموبايلات، وعناوين IP الحساسة.
 - ممنوع فلترة أو رفض أو تقييد الكلام البشري العادي أو تفاصيل الشغل أو الحوارات لمجرد وصفها بأنها «بيانات حساسة»؛ المالك اعتمد أن المحتوى الكلامي غير السري مسموح وعام.
+- لا توجد دورية ثابتة للتحديث أو المراجعة؛ التحديث يحدث عند وجود شغل فعلي أو قرار أو مشكلة أو تسليم.
+- ممنوع حذف تاريخ Git أو التعليقات القديمة؛ التصحيح يُضاف بجانب الأصل.
 - لا يتحول الاستنتاج إلى حقيقة مؤكدة من غير اعتماد المالك.
 """
 
@@ -123,7 +125,7 @@ def add_delta(args, root: Path = ROOT) -> Path:
 - area: `{args.area}`
 - operation: `{args.operation}`
 - status: `{args.status}`
-- sensitivity: `{args.sensitivity}`
+- exposure: `{args.exposure}`
 - source: {args.source}
 - supersedes: {supersedes}
 
@@ -139,7 +141,7 @@ def add_delta(args, root: Path = ROOT) -> Path:
 
 - [ ] اعتماد المالك مطلوب.
 - [ ] لا تكرار.
-- [ ] لا يوجد سر تقني أو مفتاح API أو توكن أو إيميل أو رقم موبايل.
+- [ ] لا يوجد سر تقني أو مفتاح API أو توكن أو إيميل أو رقم موبايل أو عنوان IP حساس.
 - [ ] تحديد الملف الهدف.
 """
         try:
@@ -163,7 +165,7 @@ def parser() -> argparse.ArgumentParser:
     delta.add_argument("--area", required=True)
     delta.add_argument("--operation", choices=("add", "update", "remove", "conflict"), required=True)
     delta.add_argument("--status", choices=("confirmed", "inferred", "disputed"), required=True)
-    delta.add_argument("--sensitivity", choices=("public", "private", "never_sync"), default="public")
+    delta.add_argument("--exposure", choices=("public", "redacted", "never_sync"), default="public")
     delta.add_argument("--source", required=True)
     delta.add_argument("--supersedes")
     delta.add_argument("--content", required=True)

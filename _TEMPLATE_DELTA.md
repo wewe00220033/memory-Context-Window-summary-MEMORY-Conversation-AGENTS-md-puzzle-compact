@@ -6,7 +6,7 @@
 - area: `profile | project:<slug> | decision | preference`
 - operation: `add | update | remove | conflict`
 - status: `confirmed | inferred | disputed`  (نظام المالك — راجع GLOSSARY.md)
-- sensitivity: `public | private | never_sync`
+- exposure: `public | redacted | never_sync`
 - source:
 - supersedes:
 

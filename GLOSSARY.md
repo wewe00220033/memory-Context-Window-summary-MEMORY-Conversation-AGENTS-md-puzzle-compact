@@ -9,7 +9,7 @@
 - `disputed`: يوجد تعارض أو نفي.
 
 العمليات: `add | update | remove | conflict`.
-الحساسية: `public | private | never_sync`.
+العرض/النشر: `public | redacted | never_sync`.
 
 ## 2) حقائق العميل والصفقات — دورة الحياة
 

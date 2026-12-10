@@ -1,10 +1,13 @@
 # تعليمات الوكيل
 
-1. اقرأ `MEMORY.md` أولًا؛ هو السياق الموحّد المولّد للاستخدام.
-2. عند الحاجة للدليل، ارجع إلى ملف المصدر المذكور داخل `MEMORY.md`.
-3. لا تعدّل `MEMORY.md` يدويًا. عدّل المصدر المعتمد ثم شغّل `python memory_cli.py build`.
-4. أضف المعلومات الجديدة كـ Delta باستخدام `python memory_cli.py add-delta`؛ لا تكتبها مباشرة في الملفات الثابتة.
-5. شغّل `python memory_cli.py validate` قبل أي commit.
-6. لا تخمّن عند التعارض؛ انقله إلى `conflicts/` لقرار المالك.
+1. اقرأ `README.md` ثم `MEMORY.md`؛ الثاني هو السياق الموحّد المولّد للاستخدام.
+2. اقرأ `docs/project-operating-instructions.md` قبل أي تغيير في الحوكمة أو البنية.
+3. عند الحاجة للدليل، ارجع إلى ملف المصدر المذكور داخل `MEMORY.md`.
+4. لا تعدّل `MEMORY.md` يدويًا. عدّل المصدر المعتمد ثم شغّل `python memory_cli.py build`.
+5. أضف المعلومات الجديدة كـ Delta باستخدام `python memory_cli.py add-delta` أو سجّلها في `updates/`؛ لا تكتبها مباشرة في الملفات المولّدة.
+6. شغّل `python memory_cli.py validate` و`python -m unittest discover -s tests -v` قبل أي commit.
+7. لا تخمّن عند التعارض؛ انقله إلى `conflicts/` أو `updates/open-issues.md`.
+8. ممنوع حذف تاريخ Git أو أي تعليق قديم، وممنوع فرض جدول زمني ثابت.
+9. اترك Memory Delta أو handoff في `updates/` قبل إنهاء دفعة العمل.
 
-العقد الملزم وحدود الفلترة موجودان في `MEMORY.md` و`PROFILE.md`، وهما لا يجيزان رفض الكلام البشري العادي أو تفاصيل الشغل.
+العقد الملزم وحدود الفلترة موجودة في `docs/project-operating-instructions.md` و`MEMORY.md` و`PROFILE.md`، وهي لا تجيز رفض الكلام البشري العادي أو تفاصيل الشغل غير السرية.
