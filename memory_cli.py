@@ -18,6 +18,8 @@ EXCLUDED_FILES = {"memory_cli.py", "check_safety.ps1"}
 RULES = {
     "EG_PHONE": re.compile(r"(?<!\d)(?:\+?20|0)1[0125]\d{8}(?!\d)"),
     "EMAIL": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
+    "IPV4": re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)"),
+    "PAYMENT_CARD": re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"),
     "GOOGLE_API_KEY": re.compile(r"AIza[0-9A-Za-z_-]{30,}"),
     "OPENAI_STYLE_KEY": re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
     "GITHUB_TOKEN": re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"),

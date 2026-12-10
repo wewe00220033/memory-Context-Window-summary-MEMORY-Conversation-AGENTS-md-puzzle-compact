@@ -1,23 +1,25 @@
 # الحالة الحالية
 
-## Snapshot قبل هذه الدفعة
+## Snapshot الحالي
 
 - الفرع: `main`
-- HEAD: `24a1cd79c2f68557d945e93480e1e2d95260f677`
-- الفرق مع `origin/main`: لا يوجد
-- الملفات المتتبعة: `20`، وcommits مرصودة: `11`
+- HEAD المنشور قبل هذه الدفعة: `9b764bd7923544c52cbc8d1f9c240855762b18b0`
+- الفرق مع `origin/main` قبل هذه الدفعة: لا يوجد
+- المستودع على GitHub: `Public` مؤكد (`visibility=public`, `private=false`).
+- تاريخ الفحص: 2026-12-10
 
 ## ما جرى
 
 تحويل العقد إلى صيغة عامة بالكامل، إلغاء المدة الثابتة، إنشاء `docs/project-operating-instructions.md` و`docs/owner-instructions-2026-12-10.md`، وإنشاء سجل `updates/`.
 
-## نتائج التحقق بعد التعديل
+## نتائج التحقق المنشورة
 
-- `python memory_cli.py build`: نجح (`BUILT: MEMORY.md`)
-- `python -m unittest discover -s tests -v`: 13 اختبارًا ناجحًا
-- `python memory_cli.py validate`: نجح (`SAFETY CHECK PASSED`)
-- `git diff --check`: بلا أخطاء مسافات
+- GitHub Actions للـ HEAD `9b764bd`: مكتمل بنجاح.
+- آخر ثلاث تشغيلات مرصودة لـ `Verify memory pack`: ناجحة.
+- الفحص المحلي قبل هذه الدفعة: نظيف ومتزامن مع `origin/main`.
+- فحص تاريخ Git الأولي: الأمثلة البريدية المرصودة محصورة في اختبارات وهمية على نطاق `example.com`، ولم تظهر قيمة سرية حقيقية في الفحص المحدود.
+- الفرع الاحتياطي `backup/pre-rewrite-bfb1d01` محلي فقط، وغير منشور على GitHub.
 
 ## الخطوة التالية
 
-هذه الدفعة تُرفع في commit جديد فوق `24a1cd7` بدون إعادة كتابة التاريخ. بعد الرفع: مراجعة نتيجة workflow `Verify memory pack` وتسجيلها في `updates/open-issues.md` (البند O-04).
+تشغيل البناء والاختبارات والفحص الأمني بعد تقوية قواعد IP والبطاقات، ثم إنشاء Commit جديد ورفعه دون إعادة كتابة التاريخ.
