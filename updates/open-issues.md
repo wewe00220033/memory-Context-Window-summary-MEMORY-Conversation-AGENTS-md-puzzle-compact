@@ -14,7 +14,9 @@
 
 ## O-04 · نتيجة GitHub Actions
 
-مغلق للدفعة المنشورة عند HEAD `85bd6776223b15f0bb9af7862d529c65a2225942`: workflow `Verify memory pack` اكتمل بنجاح (`run_number=5`, `conclusion=success`). يُعاد التحقق بعد كل رفع جديد؛ بلا دورية زمنية ثابتة.
+مغلق للدفعة المنشورة عند HEAD `85bd6776223b15f0bb9af7862d529c65a2225942`: workflow `Verify memory pack` اكتمل بنجاح (`run_number=5`, `conclusion=success`).
+
+مغلق أيضًا للدفعة التالية عند HEAD `54ca46bfb6e342721f51a43df50faa7bd5cee10c`: نفس الـ workflow اكتمل بنجاح (`run_number=6`, `conclusion=success`). يُعاد التحقق بعد كل رفع جديد؛ بلا دورية زمنية ثابتة.
 
 ## O-05 · ربط الذاكرة بالكود الحي
 
@@ -31,3 +33,7 @@
 ## O-08 · ملفات توثيق إضافية
 
 تحسين مفتوح: `CONTRIBUTING.md` وملف بنية منفصل عند نمو الحزمة؛ حاليًا `README.md` و`AGENTS.md` والعقد تغطي الحد الأدنى دون تكرار.
+
+## O-09 · توسيع أنماط الحارس
+
+تحسين مفتوح. `RULES` في `memory_cli.py` لا تشمل حاليًا: فحص Luhn للبطاقات، توكنات Slack أو Hugging Face أو Groq، ترويسة `Bearer`، أو CVV. يُضاف أي نمط مع اختبار رفض واختبار عدم رفض الكلام العادي، عند الحاجة الفعلية.
