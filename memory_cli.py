@@ -104,11 +104,28 @@ def slug(value: str) -> str:
     return cleaned or "agent"
 
 
+def delta_public_text_fields(args) -> dict[str, str]:
+    fields = {
+        "agent": args.agent,
+        "area": args.area,
+        "source": args.source,
+        "content": args.content,
+        "evidence": args.evidence,
+    }
+    if args.supersedes:
+        fields["supersedes"] = args.supersedes
+    return fields
+
+
 def add_delta(args, root: Path = ROOT) -> Path:
-    content_hits = scan_text(args.content)
-    if content_hits:
-        rules = ", ".join(sorted({rule for _, rule in content_hits}))
-        raise ValueError(f"delta contains prohibited public data: {rules}")
+    field_hits = []
+    for field, value in delta_public_text_fields(args).items():
+        for line_number, rule in scan_text(value):
+            field_hits.append((field, line_number, rule))
+    if field_hits:
+        rules = ", ".join(sorted({rule for _, _, rule in field_hits}))
+        fields = ", ".join(sorted({field for field, _, _ in field_hits}))
+        raise ValueError(f"delta contains prohibited public data in {fields}: {rules}")
 
     now = datetime.now(timezone.utc)
     base_identifier = f"delta-{now.strftime('%Y%m%d-%H%M%S')}-{slug(args.agent)}"

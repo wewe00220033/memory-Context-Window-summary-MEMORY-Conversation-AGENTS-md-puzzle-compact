@@ -3,7 +3,7 @@
 ## Snapshot الحالي
 
 - الفرع: `main`
-- HEAD المنشور قبل هذه الدفعة: `9b764bd7923544c52cbc8d1f9c240855762b18b0`
+- HEAD المنشور قبل هذه الدفعة: `3e9b37e9df27326f6d80c20070a33cc6c0307084`
 - الفرق مع `origin/main` قبل هذه الدفعة: لا يوجد
 - المستودع على GitHub: `Public` مؤكد (`visibility=public`, `private=false`).
 - تاريخ الفحص: 2026-12-10
@@ -14,12 +14,11 @@
 
 ## نتائج التحقق المنشورة
 
-- GitHub Actions للـ HEAD `9b764bd`: مكتمل بنجاح.
-- آخر ثلاث تشغيلات مرصودة لـ `Verify memory pack`: ناجحة.
-- الفحص المحلي قبل هذه الدفعة: نظيف ومتزامن مع `origin/main`.
-- فحص تاريخ Git الأولي: الأمثلة البريدية المرصودة محصورة في اختبارات وهمية على نطاق `example.com`، ولم تظهر قيمة سرية حقيقية في الفحص المحدود.
-- الفرع الاحتياطي `backup/pre-rewrite-bfb1d01` محلي فقط، وغير منشور على GitHub.
+- GitHub Actions للـ HEAD السابق `3e9b37e9df27326f6d80c20070a33cc6c0307084`: مكتمل بنجاح وفق آخر تحقق متاح.
+- الفحص المحلي الحالي: `python memory_cli.py validate` ناجح، و`python -m unittest discover -s tests -v` ناجح، و`python memory_cli.py build` لا يغيّر `MEMORY.md`.
+- فحص تاريخ Git المحلي المحدود على 13 commit أظهر تطابقات وهمية فقط داخل `tests/test_memory_cli.py` (`example.com` وبيانات اختبار IP/بطاقة)، ولم يظهر سر حقيقي في هذا الفحص.
+- أداة `gh` غير متاحة محليًا، لذلك فحص Pull Requests وIssues وBranch Protection يحتاج GitHub CLI أو تحقق API بديل.
 
 ## الخطوة التالية
 
-تشغيل البناء والاختبارات والفحص الأمني بعد تقوية قواعد IP والبطاقات، ثم إنشاء Commit جديد ورفعه دون إعادة كتابة التاريخ.
+إنشاء Commit لإصلاح فحص حقول Delta النصية ورفعه، ثم التحقق من GitHub Actions للـ HEAD الجديد دون إعادة كتابة التاريخ.

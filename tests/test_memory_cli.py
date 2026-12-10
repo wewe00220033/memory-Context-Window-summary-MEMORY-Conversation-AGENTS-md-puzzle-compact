@@ -128,6 +128,22 @@ class MemoryCliTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 memory_cli.add_delta(args, Path(directory))
 
+    def test_add_delta_rejects_prohibited_metadata_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(
+                agent="user@example.com",
+                area="preference",
+                operation="add",
+                status="confirmed",
+                exposure="public",
+                source="owner",
+                supersedes=None,
+                content="معلومة عادية",
+                evidence="owner",
+            )
+            with self.assertRaises(ValueError):
+                memory_cli.add_delta(args, Path(directory))
+
 
 if __name__ == "__main__":
     unittest.main()
