@@ -72,5 +72,7 @@
 - شغّل اختبار smoke أمر `save` وكتب عنصرًا تجريبيًا فقط؛ اكتُشف قبل commit وحُذف بالكامل، ثم اعتُمدت اختبارات الوحدة كدليل السلوك بدل تلويث المعرفة العامة.
 - نجحت الاختبارات أثناء التطبيق: `19/19`.
 - التحقق النهائي قبل الـ commit: `python memory_cli.py validate` نجح (`exit=0`)، وتشغيل `python memory_cli.py build` مرتين أعطى نفس SHA256 لـ `MEMORY.md` (بناء حتمي)، والاختبارات `19/19` ناجحة، ولا يوجد أي أثر لعنصر smoke في `MEMORY.md` أو `knowledge/tricks.md`.
-- نتيجة GitHub Actions لهذه الدفعة تُسجَّل في commit لاحق بعد الرفع، ولا تُعتبر ناجحة قبل التأكد منها.
+- تم إنشاء commit `1141a06c96515e5b2fc9fb28cb3b180afa568383` ورفعه إلى `origin/main` بدون force push أو rebase أو squash.
+- تم التحقق من GitHub Actions بعد الرفع: workflow `Verify memory pack` للـ HEAD `1141a06c96515e5b2fc9fb28cb3b180afa568383` اكتمل بنجاح (`run_number=9`, `conclusion=success`).
+- خلل أثناء العمل: `git diff --check` رفض سطرًا فارغًا في نهاية `knowledge/tricks.md` نتج عن حذف عنصر الـ smoke؛ أُصلح قبل الـ commit وأُعيدت كل الفحوصات.
 - لم يُحذف أو يُعد كتابة أي commit قديم، ولم يُستخدم force push أو rebase أو squash.

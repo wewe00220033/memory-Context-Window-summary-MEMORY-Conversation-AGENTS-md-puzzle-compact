@@ -3,7 +3,7 @@
 ## Snapshot الحالي
 
 - الفرع: `main`
-- آخر HEAD تم التحقق من GitHub Actions له: `6bf16299776f3d776a950464b9dee2e5f9261e2e`
+- آخر HEAD تم التحقق من GitHub Actions له: `1141a06c96515e5b2fc9fb28cb3b180afa568383`
 - الفرق مع `origin/main` عند ذلك التحقق: لا يوجد
 - ملاحظة: أي commit لاحق يخص تحديث السجلات يُعرف من `git log`، ويُعاد التحقق من Actions بعد رفعه.
 - المستودع على GitHub: `Public` مؤكد (`visibility=public`, `private=false`).
@@ -20,7 +20,9 @@
 - GitHub Actions للـ HEAD `85bd6776223b15f0bb9af7862d529c65a2225942`: مكتمل بنجاح (`run_number=5`, `conclusion=success`).
 - GitHub Actions للـ HEAD `54ca46bfb6e342721f51a43df50faa7bd5cee10c`: مكتمل بنجاح (`run_number=6`, `conclusion=success`).
 - GitHub Actions للـ HEAD `6bf16299776f3d776a950464b9dee2e5f9261e2e`: مكتمل بنجاح (`run_number=7`, `conclusion=success`).
-- الفحص المحلي قبل الرفع: `python memory_cli.py validate` ناجح، و`python -m unittest discover -s tests -v` نجح 16 اختبارًا، و`python memory_cli.py build` لم يغيّر `MEMORY.md`.
+- GitHub Actions للـ HEAD `6b17a9bea8041b8dc213c020d2f132cc5b31f8dd`: مكتمل بنجاح (`run_number=8`, `conclusion=success`).
+- GitHub Actions للـ HEAD `1141a06c96515e5b2fc9fb28cb3b180afa568383` (نظام المعرفة): مكتمل بنجاح (`run_number=9`, `conclusion=success`, run id `48637690156`).
+- الفحص المحلي قبل الرفع (دفعة نظام المعرفة): `python memory_cli.py validate` ناجح، و`python -m unittest discover -s tests -v` نجح 19 اختبارًا، وتشغيل `python memory_cli.py build` مرتين أعطى نفس SHA256 لـ `MEMORY.md`.
 - فحص تاريخ Git المحلي المحدود على 13 commit أظهر تطابقات وهمية فقط داخل `tests/test_memory_cli.py` (`example.com` وبيانات اختبار IP/بطاقة)، ولم يظهر سر حقيقي في هذا الفحص.
 - أداة `gh` غير متاحة محليًا، لذلك فحص Pull Requests وIssues وBranch Protection يحتاج GitHub CLI أو تحقق API بديل.
 
