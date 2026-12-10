@@ -57,3 +57,6 @@
 - صُحّح `BACKLOG.md` في B-03 بجوار النص الأصلي: العلنية ليست `accepted-risk` يعاد فتحه للخصوصية، بل قرار تشغيل مغلق، والاستثناء الوحيد هو القيم الحساسة أو فئات `never_sync` الجديدة.
 - تم إنشاء commit `54ca46bfb6e342721f51a43df50faa7bd5cee10c` ورفعه إلى `origin/main` بعد نجاح `validate` و16 اختبارًا و`build` بلا فرق في `MEMORY.md`، دون force push أو rebase.
 - تم التحقق من GitHub Actions بعد الرفع: workflow `Verify memory pack` للـ HEAD `54ca46bfb6e342721f51a43df50faa7bd5cee10c` اكتمل بنجاح (`run_number=6`, `conclusion=success`).
+- تم إنشاء commit `6bf16299776f3d776a950464b9dee2e5f9261e2e` (مواءمة وصف الحارس مع `RULES`) ورفعه إلى `origin/main` بعد نجاح `validate` و16 اختبارًا و`build`، دون force push أو rebase.
+- تم التحقق من GitHub Actions بعد الرفع: workflow `Verify memory pack` للـ HEAD `6bf16299776f3d776a950464b9dee2e5f9261e2e` اكتمل بنجاح (`run_number=7`, `conclusion=success`).
+- إغلاق الدفعة: `main` متزامن مع `origin/main`، شجرة العمل نظيفة قبل تحديث السجلات، ولا عمل معلّق في الحزمة سوى البنود المفتوحة المسجلة.
