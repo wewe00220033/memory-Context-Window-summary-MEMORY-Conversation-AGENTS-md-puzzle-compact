@@ -3,8 +3,9 @@
 ## Snapshot الحالي
 
 - الفرع: `main`
-- HEAD المنشور قبل هذه الدفعة: `3e9b37e9df27326f6d80c20070a33cc6c0307084`
-- الفرق مع `origin/main` قبل هذه الدفعة: لا يوجد
+- آخر HEAD تم التحقق من GitHub Actions له: `85bd6776223b15f0bb9af7862d529c65a2225942`
+- الفرق مع `origin/main` عند ذلك التحقق: لا يوجد
+- ملاحظة: أي commit لاحق يخص تحديث السجلات يُعرف من `git log`، ويُعاد التحقق من Actions بعد رفعه.
 - المستودع على GitHub: `Public` مؤكد (`visibility=public`, `private=false`).
 - تاريخ الفحص: 2026-12-10
 
@@ -14,11 +15,11 @@
 
 ## نتائج التحقق المنشورة
 
-- GitHub Actions للـ HEAD السابق `3e9b37e9df27326f6d80c20070a33cc6c0307084`: مكتمل بنجاح وفق آخر تحقق متاح.
-- الفحص المحلي الحالي: `python memory_cli.py validate` ناجح، و`python -m unittest discover -s tests -v` ناجح، و`python memory_cli.py build` لا يغيّر `MEMORY.md`.
+- GitHub Actions للـ HEAD `85bd6776223b15f0bb9af7862d529c65a2225942`: مكتمل بنجاح (`run_number=5`, `conclusion=success`).
+- الفحص المحلي قبل الرفع: `python memory_cli.py validate` ناجح، و`python -m unittest discover -s tests -v` نجح 16 اختبارًا، و`python memory_cli.py build` لم يغيّر `MEMORY.md`.
 - فحص تاريخ Git المحلي المحدود على 13 commit أظهر تطابقات وهمية فقط داخل `tests/test_memory_cli.py` (`example.com` وبيانات اختبار IP/بطاقة)، ولم يظهر سر حقيقي في هذا الفحص.
 - أداة `gh` غير متاحة محليًا، لذلك فحص Pull Requests وIssues وBranch Protection يحتاج GitHub CLI أو تحقق API بديل.
 
 ## الخطوة التالية
 
-إنشاء Commit لإصلاح فحص حقول Delta النصية ورفعه، ثم التحقق من GitHub Actions للـ HEAD الجديد دون إعادة كتابة التاريخ.
+انتظار «الثلاث بنود» من المالك، ومتابعة البنود المفتوحة في `updates/open-issues.md` عند توفر أدواتها.
