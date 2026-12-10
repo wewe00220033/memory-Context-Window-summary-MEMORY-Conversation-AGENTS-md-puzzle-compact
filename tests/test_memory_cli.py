@@ -144,6 +144,48 @@ class MemoryCliTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 memory_cli.add_delta(args, Path(directory))
 
+    def test_save_appends_trick_entry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = argparse.Namespace(
+                kind="trick",
+                title="external research",
+                body="search github when stuck",
+                source="owner",
+                tags="workflow",
+            )
+            target = memory_cli.save_entry(args, root)
+            self.assertTrue(target.is_file())
+            text = target.read_text(encoding="utf-8")
+            self.assertIn("external research", text)
+            self.assertIn("search github when stuck", text)
+
+    def test_save_rejects_prohibited_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(
+                kind="prompt",
+                title="leak",
+                body="token=abcdefgh12345678",
+                source="owner",
+                tags=None,
+            )
+            with self.assertRaises(ValueError):
+                memory_cli.save_entry(args, Path(directory))
+
+    def test_build_includes_knowledge(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "projects").mkdir()
+            (root / "knowledge").mkdir()
+            (root / "GLOSSARY.md").write_text("# Glossary\n", encoding="utf-8")
+            (root / "PROFILE.md").write_text("# Profile\n", encoding="utf-8")
+            (root / "PROJECTS.md").write_text("# Projects\n", encoding="utf-8")
+            (root / "KNOWLEDGE.md").write_text("# Knowledge index\n", encoding="utf-8")
+            (root / "knowledge" / "tricks.md").write_text("# Tricks\nMY TRICK\n", encoding="utf-8")
+            rendered = memory_cli.render_memory(root)
+            self.assertIn("# Knowledge index", rendered)
+            self.assertIn("MY TRICK", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

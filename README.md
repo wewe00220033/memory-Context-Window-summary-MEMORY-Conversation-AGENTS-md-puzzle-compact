@@ -12,7 +12,8 @@
 6. `updates/review-log.md`: ما تم فحصه وتغييره.
 7. `BACKLOG.md`: سجل الملاحظات والأولويات.
 8. عند طلب الدليل فقط، ارجع إلى `GLOSSARY.md` و`PROFILE.md` و`PROJECTS.md` وملف المشروع المعني.
-9. `inbox/`: Deltas جديدة لم تُدمج بعد. `conflicts/`: تعارضات تنتظر قرار المالك. `archive/`: ما تم دمجه.
+9. قاعدة المعرفة: `KNOWLEDGE.md` وملفات `knowledge/` (تريكات، برومبتات ناجحة، كلمات مفتاحية).
+10. `inbox/`: Deltas جديدة لم تُدمج بعد. `conflicts/`: تعارضات تنتظر قرار المالك. `archive/`: ما تم دمجه.
 
 ## قاعدة النشر العام وعدم تسميم الذاكرة
 
@@ -30,6 +31,7 @@
 
 - بناء المرجع: `python memory_cli.py build`
 - إضافة Delta: `python memory_cli.py add-delta --help`
+- حفظ تريكة/برومبت/كلمة: `python memory_cli.py save --help`
 - فحص الأمان: `python memory_cli.py validate`
 - تشغيل الاختبارات: `python -m unittest discover -s tests -v`
 - الخام: `sources/raw-transcript-2026-12-09.md`، ومستبعد عمدًا من `MEMORY.md`.

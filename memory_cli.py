@@ -15,6 +15,18 @@ TEXT_SUFFIXES = {"", ".md", ".txt", ".json", ".yml", ".yaml"}
 EXCLUDED_PARTS = {".git", ".useai", "__pycache__", "tests"}
 EXCLUDED_FILES = {"memory_cli.py", "check_safety.ps1"}
 
+KNOWLEDGE_KINDS = {
+    "trick": "tricks.md",
+    "prompt": "prompts.md",
+    "keyword": "keywords.md",
+}
+
+KNOWLEDGE_TITLES = {
+    "trick": "التريكات والحلول",
+    "prompt": "البرومبتات الناجحة",
+    "keyword": "الكلمات المفتاحية",
+}
+
 RULES = {
     "EG_PHONE": re.compile(r"(?<!\d)(?:\+?20|0)1[0125]\d{8}(?!\d)"),
     "EMAIL": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -80,8 +92,9 @@ def render_memory(root: Path = ROOT) -> str:
         "> ملف مولّد آليًا بواسطة `python memory_cli.py build`. لا تعدّله يدويًا؛ عدّل ملفات المصدر ثم أعد البناء.\n",
         OWNER_CONTRACT,
     ]
-    inputs = [root / "GLOSSARY.md", root / "PROFILE.md", root / "PROJECTS.md"]
+    inputs = [root / "GLOSSARY.md", root / "PROFILE.md", root / "PROJECTS.md", root / "KNOWLEDGE.md"]
     inputs.extend(sorted((root / "projects").glob("*.md")))
+    inputs.extend(root / "knowledge" / name for name in sorted(KNOWLEDGE_KINDS.values()))
     for path in inputs:
         if not path.is_file():
             continue
@@ -173,6 +186,45 @@ def add_delta(args, root: Path = ROOT) -> Path:
     raise RuntimeError("could not allocate a unique delta filename after 1000 attempts")
 
 
+def save_knowledge_text_fields(args) -> dict[str, str]:
+    fields = {"title": args.title, "body": args.body}
+    if args.source:
+        fields["source"] = args.source
+    if args.tags:
+        fields["tags"] = args.tags
+    return fields
+
+
+def save_entry(args, root: Path = ROOT) -> Path:
+    field_hits = []
+    for field, value in save_knowledge_text_fields(args).items():
+        for line_number, rule in scan_text(value):
+            field_hits.append((field, line_number, rule))
+    if field_hits:
+        rules = ", ".join(sorted({rule for _, _, rule in field_hits}))
+        fields = ", ".join(sorted({field for field, _, _ in field_hits}))
+        raise ValueError(f"knowledge entry contains prohibited public data in {fields}: {rules}")
+
+    target = root / "knowledge" / KNOWLEDGE_KINDS[args.kind]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc)
+    source = args.source or "—"
+    tags = args.tags or "—"
+    entry = (
+        f"\n## {args.title.strip()}\n\n"
+        f"- added: {now.isoformat(timespec='seconds')}\n"
+        f"- kind: `{args.kind}`\n"
+        f"- source: {source}\n"
+        f"- tags: {tags}\n\n"
+        f"{args.body.strip()}\n"
+    )
+    if not target.exists():
+        target.write_text(f"# {KNOWLEDGE_TITLES[args.kind]}\n", encoding="utf-8", newline="\n")
+    with target.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(entry)
+    return target
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     commands = result.add_subparsers(dest="command", required=True)
@@ -189,6 +241,13 @@ def parser() -> argparse.ArgumentParser:
     delta.add_argument("--supersedes")
     delta.add_argument("--content", required=True)
     delta.add_argument("--evidence", required=True)
+
+    save = commands.add_parser("save", help="append a reusable trick, prompt, or keyword to knowledge/")
+    save.add_argument("--kind", choices=("trick", "prompt", "keyword"), required=True)
+    save.add_argument("--title", required=True)
+    save.add_argument("--body", required=True)
+    save.add_argument("--source")
+    save.add_argument("--tags")
     return result
 
 
@@ -206,6 +265,14 @@ def main(argv=None) -> int:
                 print(f"{path}:{line_number}:{rule}", file=sys.stderr)
             return 1
         print("SAFETY CHECK PASSED: no prohibited technical secrets or contact data found.")
+        return 0
+    if args.command == "save":
+        try:
+            path = save_entry(args)
+        except ValueError as error:
+            print(f"SAVE FAILED: {error}", file=sys.stderr)
+            return 1
+        print(f"SAVED: {path.relative_to(ROOT).as_posix()}")
         return 0
     try:
         path = add_delta(args)

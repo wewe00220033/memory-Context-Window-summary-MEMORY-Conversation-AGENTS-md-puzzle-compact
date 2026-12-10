@@ -60,3 +60,17 @@
 - تم إنشاء commit `6bf16299776f3d776a950464b9dee2e5f9261e2e` (مواءمة وصف الحارس مع `RULES`) ورفعه إلى `origin/main` بعد نجاح `validate` و16 اختبارًا و`build`، دون force push أو rebase.
 - تم التحقق من GitHub Actions بعد الرفع: workflow `Verify memory pack` للـ HEAD `6bf16299776f3d776a950464b9dee2e5f9261e2e` اكتمل بنجاح (`run_number=7`, `conclusion=success`).
 - إغلاق الدفعة: `main` متزامن مع `origin/main`، شجرة العمل نظيفة قبل تحديث السجلات، ولا عمل معلّق في الحزمة سوى البنود المفتوحة المسجلة.
+
+## متابعة 2026-12-10 · تطوير نظام حفظ المعرفة
+
+- نقطة البداية: `main` متزامن مع `origin/main` عند `6b17a9bea8041b8dc213c020d2f132cc5b31f8dd` وشجرة العمل نظيفة.
+- أضيف `KNOWLEDGE.md` ومجلد `knowledge/` للفئات: `trick` و`prompt` و`keyword`.
+- أضيف أمر `python memory_cli.py save` مع فحص `title` و`body` و`source` و`tags` قبل الكتابة.
+- أضيفت ملفات المعرفة إلى مدخلات `python memory_cli.py build`، وأُعيد بناء `MEMORY.md`.
+- حُفظ التفريغ الخام والنسخة المنظمة في `sources/raw-transcript-2026-12-10-develop-knowledge-system.md`.
+- أضيفت 3 اختبارات: نجاح إضافة تريكة، رفض قيمة ممنوعة، ودخول المعرفة في البناء.
+- شغّل اختبار smoke أمر `save` وكتب عنصرًا تجريبيًا فقط؛ اكتُشف قبل commit وحُذف بالكامل، ثم اعتُمدت اختبارات الوحدة كدليل السلوك بدل تلويث المعرفة العامة.
+- نجحت الاختبارات أثناء التطبيق: `19/19`.
+- التحقق النهائي قبل الـ commit: `python memory_cli.py validate` نجح (`exit=0`)، وتشغيل `python memory_cli.py build` مرتين أعطى نفس SHA256 لـ `MEMORY.md` (بناء حتمي)، والاختبارات `19/19` ناجحة، ولا يوجد أي أثر لعنصر smoke في `MEMORY.md` أو `knowledge/tricks.md`.
+- نتيجة GitHub Actions لهذه الدفعة تُسجَّل في commit لاحق بعد الرفع، ولا تُعتبر ناجحة قبل التأكد منها.
+- لم يُحذف أو يُعد كتابة أي commit قديم، ولم يُستخدم force push أو rebase أو squash.
