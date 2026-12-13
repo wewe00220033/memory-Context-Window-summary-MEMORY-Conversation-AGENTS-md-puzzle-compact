@@ -82,3 +82,6 @@
 - التفريغ الخام محفوظ في `sources/raw-transcript-agent-methodology.md`، والمنظّم بخريطته في `sources/organized-transcript-agent-methodology.md`. إعادة إرسال النص نفسه لا تستدعي إنشاء نسخة ثالثة. القرار في `updates/decisions.md`، والمحاولات ونتائجها في `updates/task-ledger.md`، والدلتا في `updates/memory-deltas/memory-delta-2026-12-10-agent-methodology.md`.
 - بعد إضافة الدلتا وقبل تعديل سجل المراجعة ده: نجحت الاختبارات `19/19`، ونجح `python memory_cli.py validate`. بناء `MEMORY.md` مرتين أعطى نفس بصمة SHA256: `D03DE2B7C2871C7147A6E9911BA0DCF08C3330EB143D9013A71AE5C294F67722`.
 - نجح `git diff --check` للتغييرات المتتبعة غير المفهرسة. ظهرت تنبيهات تحويل نهايات الأسطر من CRLF إلى LF، مش أخطاء اختبار. الفحص ده ما شملش الملفات الجديدة غير المتتبعة. وفحص المحتوى الحالي مش فحص لتاريخ Git كله (`O-02`).
+
+
+دليل دفعة دخول الوكيل، 2026-12-13: نجح 19/19 اختبارًا محليًا، وتطابق بناءا MEMORY.md بالبصمة D03DE2B7C2871C7147A6E9911BA0DCF08C3330EB143D9013A71AE5C294F67722، ونجح فحص الأمان. نُشر ec7bf2b10694fc46025a2bc21ca9bf8775f08b64 على main؛ [تشغيل GitHub Actions رقم 12](https://github.com/wewe00220033/memory-Context-Window-summary-MEMORY-Conversation-AGENTS-md-puzzle-compact/actions/runs/49085793665) اكتمل بنجاح لنفس النسخة. هذا ليس فحص أسرار لكامل تاريخ Git ولا تجربة وكيل مستقل.
