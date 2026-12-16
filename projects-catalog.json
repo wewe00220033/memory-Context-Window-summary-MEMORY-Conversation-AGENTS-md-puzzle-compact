@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "purpose": "فهرس محلي يساعد الوكيل يعرف المشاريع ومكان بداية القراءة، بدون تشغيلها أو تعديلها.",
+  "coverage": "فحص أولي للتوثيق وقوائم الملفات المتاحة؛ ليس حصراً شاملاً لكل المشاريع المتداخلة.",
+  "source_roots": [
+    "D:\\SMS\\.hRhR_gateway-service",
+    "D:\\SMS\\.agents",
+    "D:\\SMS\\. Vibe Coders",
+    "D:\\SMS\\محرك"
+  ],
+  "guards": {
+    "source_projects_read_only": true,
+    "projects_executed": false,
+    "runtime_verified": false,
+    "github_publication_requested": false,
+    "secret_values_included": false,
+    "documentation_claims_are_not_test_results": true
+  },
+  "projects": [
+    {
+      "id": "local-ai-gateway",
+      "name": "OpenCode Browser Gateway",
+      "path": "D:\\SMS\\.hRhR_gateway-service",
+      "summary": "بحسب التوثيق: بوابة محلية لربط OpenCode بمزودي ذكاء اصطناعي، مع تحويل استدعاءات الأدوات وبث الردود وإدارة الجلسات. المجلد يحتوي أيضاً على أدوات ومشاريع فرعية لم تُفحص بالكامل.",
+      "evidence_level": "documentation_and_directory_listing",
+      "read_first": ["README.md"],
+      "observed_files": ["upstage_opencode_bridge.py", "useai_opencode_bridge.py", "useai_pool_manager.py"],
+      "limitations": ["التوثيق يتضمن مراحل وإصدارات تاريخية؛ لم يتم التحقق من الخدمة الفعلية أو نتائج الاختبارات المذكورة فيه."]
+    },
+    {
+      "id": "duck-ai-scripts",
+      "name": "سكربتات Duck.ai",
+      "path": "D:\\SMS\\.agents",
+      "summary": "مجموعة سكربتات للشات والصور، مع تقرير مقارنة سابق بين Duck.ai وعميل أندرويد. التقرير مصدر لوصف العمل وليس إثباتاً حالياً لنتائجه.",
+      "evidence_level": "documentation_and_directory_listing",
+      "read_first": ["handoff.md"],
+      "observed_files": ["01_duck_chat.py", "03_duck_chat.py", "04_duck_image_gen.py", "05_duck_all_in_one.py"],
+      "limitations": ["قُرئ جزء من تقرير التسليم فقط؛ لم تُراجع السكربتات أو تُشغّل."]
+    },
+    {
+      "id": "shelby-client",
+      "name": "عميل Shelby",
+      "path": "D:\\SMS\\.agents\\ChatGPT---shelby",
+      "summary": "بحسب تقرير المجلد الأب: عميل لمزود شات أندرويد. قائمة الملفات تتضمن سكربتاً للشات وآخر يحمل اسم vision.",
+      "evidence_level": "parent_documentation_and_directory_listing",
+      "evidence_files": ["D:\\SMS\\.agents\\handoff.md"],
+      "observed_files": ["ChatGPT_gpt_gpt_shelby_copy_2_.py", "ChatGPT_shelby_vision.py"],
+      "limitations": ["لم يُفحص الكود أو صلاحية الاتصال، ولا تُدرج بيانات الجلسات في الفهرس."]
+    },
+    {
+      "id": "flow-understanding",
+      "name": "Flow Understanding Tool",
+      "path": "D:\\SMS\\. Vibe Coders\\v2",
+      "summary": "أداة لتحليل HAR وطلبات HTTP الخام وأوامر curl، وإنتاج ملخص وجراف للطلبات وعلاقات الاعتماد وقائمة تحقق. التوثيق يذكر وضعاً محلياً ومقارنة بين تسجيلات متعددة.",
+      "evidence_level": "documentation_and_directory_listing",
+      "read_first": ["FLOW_UNDERSTANDING.md"],
+      "observed_files": ["analyze_flow.py", "flow_understanding.py", "analyze_flow.cmd", "test_analyze_flow.py"],
+      "limitations": ["التوثيق في المجلد الأب يشير لمسار قديم مختلف؛ المسار المسجل هنا هو الذي ظهر في الفحص الحالي.", "لم تُشغّل الأداة أو اختباراتها."]
+    },
+    {
+      "id": "api-hunter",
+      "name": "API Hunter Pro",
+      "path": "D:\\SMS\\محرك\\duckduckgo",
+      "summary": "بحسب README: بحث متعدد المصادر عن واجهات API ومواقع بها تحقق بالهاتف، مع تحليل النتائج وحفظها وإشعارات Telegram اختيارية.",
+      "evidence_level": "documentation_and_directory_listing",
+      "read_first": ["README.md"],
+      "observed_files": ["main.py", "search_backends.py", "scraper.py", "analyzer.py", "output.py"],
+      "limitations": ["لم تُختبر ميزات البحث أو الإشعارات أو ضوابط معدل الطلبات."]
+    },
+    {
+      "id": "phone-verification-discovery",
+      "name": "مشروع number_رقم",
+      "path": "D:\\SMS\\محرك\\number_رقم",
+      "summary": "بحسب تقرير سابق: نظام للبحث عن مواقع التحقق بالهاتف باستخدام استعلامات بحث وتوليد روابط وتحليل آلي. قائمة الملفات الحالية تتضمن أيضاً أدوات أتمتة وخادماً للمتصفح ولوحة متابعة.",
+      "evidence_level": "historical_documentation_and_directory_listing",
+      "read_first": ["تحليل_شامل_المشروع.md.resolved", "WORKFLOW_PROTOCOL.txt"],
+      "observed_files": ["main.py", "run_automator.py", "browser_server.py", "dashboard_server.py"],
+      "limitations": ["قُرئ جزء من التقرير التاريخي فقط؛ أرقام الجودة والتغطية الواردة فيه غير متحقق منها حالياً."]
+    },
+    {
+      "id": "phone-copy-one",
+      "name": "number_رقم - Copy",
+      "path": "D:\\SMS\\محرك\\number_رقم - Copy",
+      "summary": "مجلد ظهر ضمن مسارات الفحص؛ قائمة الملفات تتضمن README ونقطة دخول ووحدات تحليل وسكربتات تسجيل. الغرض التفصيلي وعلاقته بالنسخة الأساسية غير متحقق منهما.",
+      "evidence_level": "directory_listing_only",
+      "read_first": ["README.md"],
+      "limitations": ["عرض PowerShell شوّه الحروف العربية؛ يلزم تأكيد المسار قبل استخدامه.", "لم يُقرأ التوثيق أو الكود."]
+    },
+    {
+      "id": "phone-copy-two",
+      "name": "number_رقم - Copy (2)",
+      "path": "D:\\SMS\\محرك\\number_رقم - Copy (2)",
+      "summary": "مجلد ظهر ضمن مسارات الفحص، يحتوي README وتقرير تسليم ونقطة دخول. لم يتحدد الفرق بينه وبين المجلدات المشابهة.",
+      "evidence_level": "directory_listing_only",
+      "read_first": ["README.md", "project_handover_report.md"],
+      "limitations": ["عرض PowerShell شوّه الحروف العربية؛ يلزم تأكيد المسار قبل استخدامه.", "لم يُقرأ التوثيق أو الكود."]
+    },
+    {
+      "id": "misc-registration-scripts",
+      "name": "مجموعة سكربتات داخل مجلد 1",
+      "path": "D:\\SMS\\محرك\\1",
+      "summary": "مجلد يحتوي خمسة ملفات Python. لا توجد نبذة مؤكدة من محتوى الكود؛ أسماء بعض الملفات تشير إلى تجارب تسجيل ومتصفح.",
+      "evidence_level": "directory_listing_only",
+      "observed_files": ["register_bot copy.py", "register_bot copy 2.py"],
+      "limitations": ["غير مؤكد أنه مشروع مستقل؛ لم يُقرأ الكود أو يُشغّل."]
+    },
+    {
+      "id": "sites-collection",
+      "name": "مجموعة مواقع",
+      "path": "D:\\SMS\\محرك\\مواقع",
+      "summary": "مجلد يحتوي app.py وقوائم بأسماء تدل على مواقع وكلمات بحث وتصنيفات نتائج؛ وظيفة التطبيق غير مؤكدة بدون قراءة الكود.",
+      "evidence_level": "directory_listing_only",
+      "observed_files": ["app.py", "keywords.txt", "pending_sites.txt", "valid_sites.txt"],
+      "limitations": ["لم تُقرأ قوائم البيانات أو الكود، ولم تُنسخ أي بيانات اتصال."]
+    }
+  ],
+  "security_observations": [
+    {
+      "type": "potential_master_key_in_documentation",
+      "value_recorded": false,
+      "validity_checked": false
+    }
+  ],
+  "remaining": [
+    "الفهرس لا يشمل بعد كل المجلدات الفرعية داخل الجذور الأربعة.",
+    "العناصر المبنية على قوائم الملفات وحدها تحتاج قراءة موجهة قبل اعتماد وصف وظيفي كامل.",
+    "لم تتم مقارنة النسخ المتشابهة أو تحديد النسخة المعتمدة منها."
+  ]
+}

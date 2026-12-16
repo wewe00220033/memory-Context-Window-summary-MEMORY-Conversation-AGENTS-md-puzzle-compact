@@ -18,11 +18,21 @@ class MemoryCliTests(unittest.TestCase):
     def test_egyptian_mobile_is_rejected(self):
         self.assertEqual(memory_cli.scan_text("اتصل على 01012345678")[0][1], "EG_PHONE")
 
-    def test_ipv4_is_rejected(self):
-        self.assertEqual(memory_cli.scan_text("host 192.0.2.10")[0][1], "IPV4")
+    def test_ipv4_is_allowed(self):
+        self.assertEqual(memory_cli.scan_text("host 192.0.2.10"), [])
 
     def test_payment_card_is_rejected(self):
         self.assertEqual(memory_cli.scan_text("card 4111 1111 1111 1111")[0][1], "PAYMENT_CARD")
+
+    def test_payment_card_with_dashes_is_rejected(self):
+        self.assertEqual(memory_cli.scan_text("card 4111-1111-1111-1111")[0][1], "PAYMENT_CARD")
+
+    def test_git_sha_with_long_digit_run_is_allowed(self):
+        sha = "8c03b75094867cd4c832a8b11362068284645585"
+        self.assertEqual(memory_cli.scan_text(f"baseline {sha}"), [])
+
+    def test_non_luhn_long_number_is_allowed(self):
+        self.assertEqual(memory_cli.scan_text("order 1234 5678 9012 3456"), [])
 
     def test_api_key_assignment_is_rejected(self):
         self.assertEqual(memory_cli.scan_text("api_key=abcdefgh12345678")[0][1], "COMMON_SECRET_ASSIGNMENT")

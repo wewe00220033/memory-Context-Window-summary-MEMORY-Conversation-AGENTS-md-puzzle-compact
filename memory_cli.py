@@ -27,11 +27,11 @@ KNOWLEDGE_TITLES = {
     "keyword": "الكلمات المفتاحية",
 }
 
+CARD_CANDIDATE = re.compile(r"(?<![0-9A-Za-z])(?:\d[ -]?){12,18}\d(?![0-9A-Za-z])")
+
 RULES = {
     "EG_PHONE": re.compile(r"(?<!\d)(?:\+?20|0)1[0125]\d{8}(?!\d)"),
     "EMAIL": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
-    "IPV4": re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)"),
-    "PAYMENT_CARD": re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)"),
     "GOOGLE_API_KEY": re.compile(r"AIza[0-9A-Za-z_-]{30,}"),
     "OPENAI_STYLE_KEY": re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
     "GITHUB_TOKEN": re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"),
@@ -45,7 +45,7 @@ RULES = {
 OWNER_CONTRACT = """## عقد المالك الملزم
 
 - المستودع عام (`Public`) بقرار نهائي من المالك، ولا توجد طبقة تشغيل خاصة أو مخفية.
-- الفلترة الآلية ترفض فقط الأسرار التقنية وما يشبهها: كلمات المرور، مفاتيح الأسرار، مفاتيح API، التوكنات، الإيميلات، أرقام الموبايلات، أرقام البطاقات، وعناوين IP الحساسة.
+- الفلترة الآلية ترفض فقط الأسرار التقنية وما يشبهها: كلمات المرور، مفاتيح الأسرار، مفاتيح API، التوكنات، الإيميلات، أرقام الموبايلات، وأرقام البطاقات التي تجتاز فحص Luhn. عنوان IP وحده ليس سببًا للرفض.
 - ممنوع فلترة أو رفض أو تقييد الكلام البشري العادي أو تفاصيل الشغل أو الحوارات لمجرد وصفها بأنها «بيانات حساسة»؛ المالك اعتمد أن المحتوى الكلامي غير السري مسموح وعام.
 - لا توجد دورية ثابتة للتحديث أو المراجعة؛ التحديث يحدث عند وجود شغل فعلي أو قرار أو مشكلة أو تسليم.
 - ممنوع حذف تاريخ Git أو التعليقات القديمة؛ التصحيح يُضاف بجانب الأصل.
@@ -65,12 +65,34 @@ def public_files(root: Path = ROOT):
         yield path
 
 
+def luhn_valid(digits: str) -> bool:
+    total = 0
+    for position, character in enumerate(reversed(digits)):
+        value = ord(character) - ord("0")
+        if position % 2 == 1:
+            value *= 2
+            if value > 9:
+                value -= 9
+        total += value
+    return total % 10 == 0
+
+
+def has_payment_card(line: str) -> bool:
+    for match in CARD_CANDIDATE.finditer(line):
+        digits = re.sub(r"[ -]", "", match.group())
+        if 13 <= len(digits) <= 19 and luhn_valid(digits):
+            return True
+    return False
+
+
 def scan_text(text: str):
     hits = []
     for line_number, line in enumerate(text.splitlines(), 1):
         for name, pattern in RULES.items():
             if pattern.search(line):
                 hits.append((line_number, name))
+        if has_payment_card(line):
+            hits.append((line_number, "PAYMENT_CARD"))
     return hits
 
 
@@ -173,7 +195,7 @@ def add_delta(args, root: Path = ROOT) -> Path:
 
 - [ ] اعتماد المالك مطلوب.
 - [ ] لا تكرار.
-- [ ] لا يوجد سر تقني أو كلمة مرور أو مفتاح API أو توكن أو إيميل أو رقم موبايل أو بطاقة أو عنوان IP حساس.
+- [ ] لا يوجد سر تقني أو كلمة مرور أو مفتاح API أو توكن أو إيميل أو رقم موبايل أو رقم بطاقة صالح (Luhn).
 - [ ] تحديد الملف الهدف.
 """
         try:
