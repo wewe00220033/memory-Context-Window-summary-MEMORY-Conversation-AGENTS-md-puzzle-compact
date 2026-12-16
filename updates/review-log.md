@@ -94,4 +94,6 @@
 - بعد الإصلاح: `CARD_CANDIDATE` بحدود `(?<![0-9A-Za-z])` و`(?![0-9A-Za-z])`، وطول 13–19 رقمًا، واجتياز `luhn_valid` قبل اعتبار السطر مخالفًا.
 - أُزيلت قاعدة `IPV4` من `RULES` ووُحّد النص في `OWNER_CONTRACT` وقالب الدمج والعقد مع `D-10`.
 - أُضيفت اختبارات: بصمة Git طويلة مسموحة، رقم طويل غير صالح Luhn مسموح، بطاقة بمسافات وبشرطات مرفوضة، IPv4 مسموح.
-- نتيجة التحقق بعد الإصلاح: `python -m unittest discover -s tests -v` نجح `22/22`، و`python memory_cli.py validate` رجع `SAFETY CHECK PASSED`، وأُعيد بناء `MEMORY.md`.
+- نتيجة التحقق بعد الإصلاح: `python -m unittest discover -s tests -v` نجح `22/22`، و`python memory_cli.py validate` رجع `SAFETY CHECK PASSED`، وأُعيد بناء `MEMORY.md` مرتين بنفس البصمة `F19E274AFBE2CDA8B27E9A3E2CE0E9A72941303A35DF2D9E7DACCB8CFE571C89`.
+- رُوجع `projects-catalog.json` قبل الإدراج: 11 مشروعًا، ووصف مبني على توثيق وقوائم ملفات فقط، ومسارات محلية مطلقة، ولا قيم سرية. أُضيف له رابط من `README.md` و`PROJECTS.md` وبقي خارج `MEMORY.md`.
+- نُشر الـ commit `1ac474bd0a54917ea7d63fe3b1ad6a23f164ec55` إلى `origin/main` دون force push، وأكد `git ls-remote` نفس الـ SHA. GitHub Actions `Verify memory pack` رقم `14` (`run id=49908226123`) اكتمل بنجاح لنفس النسخة. لم يُحذف أو يُعد كتابة أي commit قديم.
